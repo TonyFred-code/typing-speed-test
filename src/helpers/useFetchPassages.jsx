@@ -11,7 +11,7 @@ export default function useFetchPassages() {
       .then((data) => setPassages(data))
       .catch((error) => setError(error))
       .finally(() => setLoading(false));
-  });
+  }, []);
 
   return { loading, passages, error };
 }
