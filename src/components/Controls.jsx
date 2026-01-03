@@ -1,4 +1,4 @@
-import { func, string } from "prop-types";
+import { func, number, string } from "prop-types";
 import { useState } from "react";
 import { DIFFICULTIES, MODES } from "../constants/controls.js";
 
@@ -7,6 +7,7 @@ export default function Controls({
   updateMode,
   activeDifficulty,
   updateDifficulty,
+  time,
 }) {
   const [showDifficultyDropDown, setShowDifficultyDropDown] = useState(false);
   const [showModeDropDown, setShowModeDropDown] = useState(false);
@@ -31,10 +32,17 @@ export default function Controls({
             </span>
             <span className="text-neutral-0 text-2xl font-bold">100%</span>
           </p>
-          <p className="flex flex-col justify-center items-center pl-5 md:pl-6">
+          <div className="flex flex-col justify-center items-center pl-5 md:pl-6">
             <span className="text-neutral-400 text-base md:text-xl">Time:</span>
-            <span className="text-neutral-0 text-2xl font-bold">0:60</span>
-          </p>
+            <div className="text-neutral-0 text-2xl font-bold">
+              <span>
+                {Math.floor(time / 60)
+                  .toString()
+                  .padStart(2, "0")}
+              </span>
+              :<span>{(time % 60).toString().padStart(2, "0")}</span>
+            </div>
+          </div>
         </div>
         <div>
           <div className="flex gap-2.5 md:hidden">
@@ -217,4 +225,5 @@ Controls.propTypes = {
   activeDifficulty: string,
   updateDifficulty: func,
   updateMode: func,
+  time: number,
 };

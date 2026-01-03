@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Loader from "./components/Loader.jsx";
 import useFetchPassages from "./helpers/useFetchPassages.jsx";
 import Header from "./components/Header.jsx";
@@ -15,6 +15,7 @@ export default function App() {
   const [difficulty, setDifficulty] = useState(DIFFICULTIES.EASY); // hard | medium | easy
   const [mode, setMode] = useState(MODES.TIMED); // timed | passage
   const [state, setState] = useState(STATE.LOADED);
+  const [timer, setTimer] = useState(60);
 
   const shouldShowLoader = loading || !hideLoader;
 
@@ -25,19 +26,53 @@ export default function App() {
     return list[randomInteger(0, list.length - 1)];
   }, [passages, difficulty]);
 
+  useEffect(() => {
+    const tick = setInterval(() => {
+      if (state === STATE.TYPING) {
+        if (mode === MODES.PASSAGE) {
+          setTimer((prev) => prev + 1);
+        } else {
+          const nextTimer = timer - 1;
+          setTimer(nextTimer);
+          if (nextTimer <= 0) {
+            setState(STATE.ENDED);
+          }
+        }
+      }
+    }, 1000);
+
+    return () => clearInterval(tick);
+  }, [mode, state, timer]);
+
   function handleDifficultyChange(event) {
     const newDiff = event.target.value;
+    if (mode === MODES.PASSAGE) {
+      setTimer(0);
+    } else {
+      setTimer(60);
+    }
     setDifficulty(newDiff);
     setState(STATE.PAUSED);
   }
 
   function handleModeChange(event) {
+    const nextMode = event.target.value;
+    if (nextMode === MODES.PASSAGE) {
+      setTimer(0);
+    } else {
+      setTimer(60);
+    }
     setMode(event.target.value);
     setState(STATE.PAUSED);
   }
 
   function handleStateUpdate(nextState) {
     setState(nextState);
+  }
+
+  function handleInput(event) {
+    console.log(event.key);
+    console.log(event.target);
   }
 
   if (error) return <div>{error} occurred while loading page passages</div>;
@@ -62,11 +97,15 @@ export default function App() {
             updateDifficulty={handleDifficultyChange}
             activeMode={mode}
             updateMode={handleModeChange}
+            time={timer}
           />
           <TypingInterface
             updateState={handleStateUpdate}
             currentState={state}
             passage={choicePassage}
+            userInput={""}
+            handleInput={handleInput}
+            handleInputBlur={() => setState(STATE.PAUSED)}
           />
 
           <Footer currentState={state} />
