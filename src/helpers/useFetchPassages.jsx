@@ -3,7 +3,7 @@ import fetchPassages from "./fetchPassages.js";
 
 export default function useFetchPassages() {
   const [loading, setLoading] = useState(true);
-  const [passages, setPassages] = useState([]);
+  const [passages, setPassages] = useState({});
   const [error, setError] = useState(null);
 
   useEffect(() => {
