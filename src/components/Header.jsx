@@ -1,6 +1,11 @@
-export default function Header() {
+import { string } from "prop-types";
+import { STATE } from "../constants/states.js";
+
+export default function Header({ currentState }) {
   return (
-    <header className="flex justify-between items-center">
+    <header
+      className={`flex justify-between items-center mb-8 md:mb-10 ${currentState === STATE.LOADED ? "" : "lg:hidden"}`}
+    >
       <div>
         <picture>
           <source media="(width >= 768px)" srcSet="/images/logo-large.svg" />
@@ -28,3 +33,7 @@ export default function Header() {
     </header>
   );
 }
+
+Header.propTypes = {
+  currentState: string,
+};
