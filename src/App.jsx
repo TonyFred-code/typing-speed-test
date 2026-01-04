@@ -10,6 +10,7 @@ import { STATE } from "./constants/states.js";
 import Footer from "./components/Footer.jsx";
 import { ScaleLoader } from "react-spinners";
 import { rawWordPerMinute } from "./helpers/wpm.js";
+import Results from "./components/Results.jsx";
 
 export default function App() {
   const { loading, passages, error } = useFetchPassages();
@@ -24,6 +25,8 @@ export default function App() {
   const [nextPassageIndex, setNextPassageIndex] = useState(0);
   const [correctKeysCount, setCorrectKeysCount] = useState(0);
   const [incorrectKeysCount, setIncorrectKeysCount] = useState(0);
+  const [personalBestWPM, setPersonalBestWPM] = useState(null);
+  const typingEnded = state === STATE.ENDED;
 
   const accuracy =
     correctKeysCount && incorrectKeysCount > 0
@@ -101,6 +104,8 @@ export default function App() {
   }
 
   function handleUserInput(event) {
+    if (typingEnded) return;
+
     if (state !== STATE.TYPING) setState(STATE.TYPING);
 
     const key = event.nativeEvent.data;
@@ -118,6 +123,7 @@ export default function App() {
     const updatedPassageIndex = nextPassageIndex + 1;
 
     if (updatedPassageIndex === choicePassage.text.length) {
+      setPersonalBestWPM(wpm);
       setState(STATE.ENDED);
     }
     setNextPassageIndex(updatedPassageIndex);
@@ -125,16 +131,22 @@ export default function App() {
   }
 
   function handleBackspace() {
+    if (typingEnded) return;
+
     if (correctKeysCount > 0) setCorrectKeysCount((prev) => prev - 1);
     if (nextPassageIndex > 0) setNextPassageIndex((prev) => prev - 1);
     setPassageInput(`${passageInput.slice(0, passageInput.length - 1)}`);
   }
 
   function handleEscape() {
+    if (typingEnded) return;
+
     setState(STATE.PAUSED);
   }
 
   function handleInput(event) {
+    if (typingEnded) return;
+
     const key = event.key;
 
     if (key === "Escape") {
@@ -158,13 +170,17 @@ export default function App() {
     }
     setState(STATE.LOADED);
     setNextPassageIndex(0);
+    setIncorrectKeysCount(0);
+    setCorrectKeysCount(0);
+  }
+
+  function handleInputBlur() {
+    if (typingEnded) return;
+
+    setState(STATE.PAUSED);
   }
 
   if (error) return <div>{error} occurred while loading page passages</div>;
-
-  if (state === STATE.ENDED) {
-    return <ScaleLoader color="#ffffff" height={22} barCount={8} width={4} />;
-  }
 
   return (
     <>
@@ -174,8 +190,16 @@ export default function App() {
           onComplete={() => setHideLoader(true)}
         />
       )}
+      {state === STATE.ENDED && (
+        <Results
+          currentBestWPM={wpm}
+          prevBestWPM={personalBestWPM}
+          currentState={state}
+          handleRestart={handleRestart}
+        />
+      )}
       <div
-        className={`${shouldShowLoader ? "opacity-0 pointer-events-none" : "opacity-100  pointer-events-auto"} text-neutral-0  bg-neutral-900 min-h-screen p-4 md:p-8 transition-opacity duration-700 flex justify-center`}
+        className={`${shouldShowLoader || state === STATE.ENDED ? "animate-fade-out pointer-events-none" : ""}  text-neutral-0  bg-neutral-900 min-h-screen p-4 md:p-8 transition-opacity duration-700 flex justify-center`}
       >
         <div className="max-w-7xl flex flex-col min-h-full">
           {/* HEADER */}
@@ -196,7 +220,7 @@ export default function App() {
             passage={choicePassage}
             userInput={passageInput}
             handleInput={handleInput}
-            handleInputBlur={() => setState(STATE.PAUSED)}
+            handleInputBlur={handleInputBlur}
             handleUserInput={handleUserInput}
           />
 
