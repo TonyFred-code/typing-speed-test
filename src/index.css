@@ -21,6 +21,14 @@
   /* ---- FONTS ---- */
   --font-sora: "Sora", sans-serif;
 
+  /* ---- BOX SHADOW ---- */
+  --shadow-check-pulse-sm:
+    0px 0px 0px 15px rgba(77, 214, 123, 0.1),
+    0px 0px 0px 7.5px rgba(77, 214, 123, 0.1);
+  --shadow-check-pulse-md:
+    0px 0px 0px 32px rgba(77, 214, 123, 0.1),
+    0px 0px 0px 16px rgba(77, 214, 123, 0.1);
+
   /* ---- ANIMATIONS ---- */
   --animate-fade-in: fadeIn 0.5s ease-out forwards;
 
