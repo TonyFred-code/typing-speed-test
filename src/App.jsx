@@ -26,6 +26,7 @@ export default function App() {
   const [correctKeysCount, setCorrectKeysCount] = useState(0);
   const [incorrectKeysCount, setIncorrectKeysCount] = useState(0);
   const [personalBestWPM, setPersonalBestWPM] = useState(null);
+  const [replaySeed, setReplaySeed] = useState(0);
   const typingEnded = state === STATE.ENDED;
 
   const accuracy =
@@ -39,8 +40,10 @@ export default function App() {
     const list = passages?.[difficulty] || [];
     if (list.length === 0) return null;
 
+    replaySeed; // satisfy eslint unnecessary dependency;
+
     return list[randomInteger(0, list.length - 1)];
-  }, [passages, difficulty]);
+  }, [passages, difficulty, replaySeed]);
 
   const wpm = useMemo(() => {
     if (!passages) return 0;
@@ -174,6 +177,20 @@ export default function App() {
     setCorrectKeysCount(0);
   }
 
+  function handleReplay() {
+    setPassageInput("");
+    if (mode === MODES.PASSAGE) {
+      setTimer(0);
+    } else {
+      setTimer(60);
+    }
+    setState(STATE.LOADED);
+    setNextPassageIndex(0);
+    setIncorrectKeysCount(0);
+    setCorrectKeysCount(0);
+    setReplaySeed((prev) => (prev + 1) % 10);
+  }
+
   function handleInputBlur() {
     if (typingEnded) return;
 
@@ -195,7 +212,7 @@ export default function App() {
           currentBestWPM={wpm}
           prevBestWPM={personalBestWPM}
           currentState={state}
-          handleRestart={handleRestart}
+          handleRestart={handleReplay}
         />
       )}
       <div
