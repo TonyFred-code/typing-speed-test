@@ -18,6 +18,28 @@ export default function Controls({
   ];
   const modes = [MODES.TIMED, MODES.PASSAGE];
 
+  function getColor(time) {
+    let color = "text-neutral-0";
+
+    if (activeMode === MODES.TIMED) {
+      const totalTime = 60,
+        usedPercent = Math.floor((time / totalTime) * 100);
+
+      if (usedPercent < 20) {
+        color = "text-red-400";
+      } else if (usedPercent < 90) {
+        color = "text-yellow-400";
+      }
+    } else if (activeMode === MODES.PASSAGE) {
+      if (time > 200) {
+        color = "text-red-400";
+      } else if (time > 100) {
+        color = "text-yellow-400";
+      }
+    }
+    return color;
+  }
+
   return (
     <div className="border-b border-neutral-700 pb-4 ">
       <div className="flex flex-col gap-4 md:gap-5 xl:items-center xl:flex-row xl:justify-between">
@@ -34,7 +56,7 @@ export default function Controls({
           </p>
           <div className="flex flex-col justify-center items-center pl-5 md:pl-6">
             <span className="text-neutral-400 text-base md:text-xl">Time:</span>
-            <div className="text-neutral-0 text-2xl font-bold">
+            <div className={`${getColor(time)} text-2xl font-bold`}>
               <span>
                 {Math.floor(time / 60)
                   .toString()
