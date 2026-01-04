@@ -9,6 +9,7 @@ import randomInteger from "./helpers/randomInteger.js";
 import { STATE } from "./constants/states.js";
 import Footer from "./components/Footer.jsx";
 import { ScaleLoader } from "react-spinners";
+import { rawWordPerMinute } from "./helpers/wpm.js";
 
 export default function App() {
   const { loading, passages, error } = useFetchPassages();
@@ -20,6 +21,16 @@ export default function App() {
   const [passageInput, setPassageInput] = useState("");
 
   const shouldShowLoader = loading || !hideLoader;
+  const [nextPassageIndex, setNextPassageIndex] = useState(0);
+  const [correctKeysCount, setCorrectKeysCount] = useState(0);
+  const [incorrectKeysCount, setIncorrectKeysCount] = useState(0);
+
+  const accuracy =
+    correctKeysCount && incorrectKeysCount > 0
+      ? Math.round(
+          (correctKeysCount / (correctKeysCount + incorrectKeysCount)) * 100
+        )
+      : 100;
 
   const choicePassage = useMemo(() => {
     const list = passages?.[difficulty] || [];
@@ -27,6 +38,15 @@ export default function App() {
 
     return list[randomInteger(0, list.length - 1)];
   }, [passages, difficulty]);
+
+  const wpm = useMemo(() => {
+    if (!passages) return 0;
+    const secondsPassed = mode === MODES.PASSAGE ? timer : 60 - timer;
+
+    if (secondsPassed < 2) return 0; // Avoid infinity/large spikes at start
+
+    return rawWordPerMinute(passageInput.length, secondsPassed / 60);
+  }, [timer, passageInput.length, mode, passages]);
 
   useEffect(() => {
     const tick = setInterval(() => {
@@ -56,6 +76,9 @@ export default function App() {
     setDifficulty(newDiff);
     setPassageInput("");
     setState(STATE.LOADED);
+    setNextPassageIndex(0);
+    setCorrectKeysCount(0);
+    setIncorrectKeysCount(0);
   }
 
   function handleModeChange(event) {
@@ -68,6 +91,9 @@ export default function App() {
     setMode(event.target.value);
     setState(STATE.LOADED);
     setPassageInput("");
+    setNextPassageIndex(0);
+    setCorrectKeysCount(0);
+    setIncorrectKeysCount(0);
   }
 
   function handleStateUpdate(nextState) {
@@ -81,10 +107,26 @@ export default function App() {
 
     if (!key) return;
 
+    if (choicePassage.text[nextPassageIndex] === key) {
+      // handle correct input;
+      setCorrectKeysCount((prev) => prev + 1);
+    } else {
+      // handle incorrect input;
+      setIncorrectKeysCount((prev) => prev + 1);
+    }
+
+    const updatedPassageIndex = nextPassageIndex + 1;
+
+    if (updatedPassageIndex === choicePassage.text.length) {
+      setState(STATE.ENDED);
+    }
+    setNextPassageIndex(updatedPassageIndex);
     setPassageInput(`${passageInput}${key}`);
   }
 
   function handleBackspace() {
+    if (correctKeysCount > 0) setCorrectKeysCount((prev) => prev - 1);
+    if (nextPassageIndex > 0) setNextPassageIndex((prev) => prev - 1);
     setPassageInput(`${passageInput.slice(0, passageInput.length - 1)}`);
   }
 
@@ -115,6 +157,7 @@ export default function App() {
       setTimer(60);
     }
     setState(STATE.LOADED);
+    setNextPassageIndex(0);
   }
 
   if (error) return <div>{error} occurred while loading page passages</div>;
@@ -144,6 +187,8 @@ export default function App() {
             activeMode={mode}
             updateMode={handleModeChange}
             time={timer}
+            accuracy={accuracy}
+            wpm={wpm}
           />
           <TypingInterface
             updateState={handleStateUpdate}

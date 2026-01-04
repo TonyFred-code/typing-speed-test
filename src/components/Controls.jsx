@@ -8,6 +8,8 @@ export default function Controls({
   activeDifficulty,
   updateDifficulty,
   time,
+  accuracy,
+  wpm,
 }) {
   const [showDifficultyDropDown, setShowDifficultyDropDown] = useState(false);
   const [showModeDropDown, setShowModeDropDown] = useState(false);
@@ -46,13 +48,17 @@ export default function Controls({
         <div className="flex *:not-last:border-r justify-evenly *:border-neutral-700 *:flex *:flex-col *:md:flex-row *:flex-1 *:md:flex-initial *:gap-2 *:md:gap-3 md:justify-start">
           <p className="flex justify-center flex-col items-center pr-5 md:pr-6">
             <span className="text-neutral-400 text-base md:text-xl">WPM:</span>
-            <span className="text-neutral-0 text-2xl font-bold">0</span>
+            <span className="text-neutral-0 text-2xl font-bold">{wpm}</span>
           </p>
           <p className="flex flex-col items-center justify-center px-5 md:px-6">
             <span className="text-neutral-400 text-base md:text-xl">
               Accuracy:
             </span>
-            <span className="text-neutral-0 text-2xl font-bold">100%</span>
+            <span
+              className={`${accuracy === 100 ? "text-neutral-0" : "text-red-400"}  text-2xl font-bold`}
+            >
+              {accuracy}%
+            </span>
           </p>
           <div className="flex flex-col justify-center items-center pl-5 md:pl-6">
             <span className="text-neutral-400 text-base md:text-xl">Time:</span>
@@ -248,4 +254,6 @@ Controls.propTypes = {
   updateDifficulty: func,
   updateMode: func,
   time: number,
+  accuracy: number,
+  wpm: number,
 };
