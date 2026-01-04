@@ -30,7 +30,7 @@ export default function App() {
   const typingEnded = state === STATE.ENDED;
 
   const accuracy =
-    correctKeysCount && incorrectKeysCount > 0
+    correctKeysCount || incorrectKeysCount > 0
       ? Math.round(
           (correctKeysCount / (correctKeysCount + incorrectKeysCount)) * 100
         )
@@ -199,6 +199,19 @@ export default function App() {
 
   if (error) return <div>{error} occurred while loading page passages</div>;
 
+  if (typingEnded)
+    return (
+      <Results
+        currentBestWPM={wpm}
+        prevBestWPM={personalBestWPM}
+        currentState={state}
+        handleRestart={handleReplay}
+        accuracy={accuracy}
+        incorrectCharsCount={incorrectKeysCount}
+        correctCharsCount={correctKeysCount}
+      />
+    );
+
   return (
     <>
       {shouldShowLoader && (
@@ -207,20 +220,13 @@ export default function App() {
           onComplete={() => setHideLoader(true)}
         />
       )}
-      {state === STATE.ENDED && (
-        <Results
-          currentBestWPM={wpm}
-          prevBestWPM={personalBestWPM}
-          currentState={state}
-          handleRestart={handleReplay}
-        />
-      )}
+
       <div
         className={`${shouldShowLoader || state === STATE.ENDED ? "animate-fade-out pointer-events-none" : ""}  text-neutral-0  bg-neutral-900 min-h-screen p-4 md:p-8 transition-opacity duration-700 flex justify-center`}
       >
         <div className="max-w-7xl flex flex-col min-h-full">
           {/* HEADER */}
-          <Header currentState={state} />
+          <Header currentState={state} bestWPM={personalBestWPM} />
           {/* CONTROLS */}
           <Controls
             activeDifficulty={difficulty}
