@@ -8,6 +8,7 @@ import TypingInterface from "./components/TypingInterface.jsx";
 import randomInteger from "./helpers/randomInteger.js";
 import { STATE } from "./constants/states.js";
 import Footer from "./components/Footer.jsx";
+import { ScaleLoader } from "react-spinners";
 
 export default function App() {
   const { loading, passages, error } = useFetchPassages();
@@ -16,6 +17,7 @@ export default function App() {
   const [mode, setMode] = useState(MODES.TIMED); // timed | passage
   const [state, setState] = useState(STATE.LOADED);
   const [timer, setTimer] = useState(60);
+  const [passageInput, setPassageInput] = useState("");
 
   const shouldShowLoader = loading || !hideLoader;
 
@@ -52,7 +54,8 @@ export default function App() {
       setTimer(60);
     }
     setDifficulty(newDiff);
-    setState(STATE.PAUSED);
+    setPassageInput("");
+    setState(STATE.LOADED);
   }
 
   function handleModeChange(event) {
@@ -63,19 +66,57 @@ export default function App() {
       setTimer(60);
     }
     setMode(event.target.value);
-    setState(STATE.PAUSED);
+    setState(STATE.LOADED);
+    setPassageInput("");
   }
 
   function handleStateUpdate(nextState) {
     setState(nextState);
   }
 
+  function handleUserInput(event) {
+    if (state !== STATE.TYPING) setState(STATE.TYPING);
+    setPassageInput(event.target.value);
+  }
+
+  function handleBackspace() {
+    console.log("delete a char");
+  }
+
+  function handleEscape() {
+    setState(STATE.PAUSED);
+  }
+
   function handleInput(event) {
-    console.log(event.key);
-    console.log(event.target);
+    const key = event.key;
+
+    if (key === "Escape") {
+      event.preventDefault();
+      handleEscape();
+      return;
+    }
+
+    if (key === "Backspace") {
+      handleBackspace();
+      return;
+    }
+  }
+
+  function handleRestart() {
+    setPassageInput("");
+    if (mode === MODES.PASSAGE) {
+      setTimer(0);
+    } else {
+      setTimer(60);
+    }
+    setState(STATE.LOADED);
   }
 
   if (error) return <div>{error} occurred while loading page passages</div>;
+
+  if (state === STATE.ENDED) {
+    return <ScaleLoader color="#ffffff" height={22} barCount={8} width={4} />;
+  }
 
   return (
     <>
@@ -86,7 +127,7 @@ export default function App() {
         />
       )}
       <div
-        className={`${shouldShowLoader ? "opacity-0 pointer-events-none" : "opacity-100  pointer-events-auto"} text-neutral-0  bg-neutral-900 min-h-screen p-4 md:p-8 xl:px-28 transition-opacity duration-700 flex`}
+        className={`${shouldShowLoader ? "opacity-0 pointer-events-none" : "opacity-100  pointer-events-auto"} text-neutral-0  bg-neutral-900 min-h-screen p-4 md:p-8 transition-opacity duration-700 flex justify-center`}
       >
         <div className="max-w-7xl flex flex-col min-h-full">
           {/* HEADER */}
@@ -103,12 +144,13 @@ export default function App() {
             updateState={handleStateUpdate}
             currentState={state}
             passage={choicePassage}
-            userInput={""}
+            userInput={passageInput}
             handleInput={handleInput}
             handleInputBlur={() => setState(STATE.PAUSED)}
+            handleUserInput={handleUserInput}
           />
 
-          <Footer currentState={state} />
+          <Footer handleRestart={handleRestart} currentState={state} />
         </div>
       </div>
     </>

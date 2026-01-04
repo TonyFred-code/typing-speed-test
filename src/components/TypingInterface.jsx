@@ -1,7 +1,7 @@
 import { func, shape, string } from "prop-types";
 import { ScaleLoader } from "react-spinners";
 import { STATE } from "../constants/states.js";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 export default function TypingInterface({
   passage,
@@ -10,19 +10,56 @@ export default function TypingInterface({
   handleInput,
   userInput,
   handleInputBlur,
+  handleUserInput,
 }) {
   const inputRef = useRef(null);
+  const containerRef = useRef(null);
+  const activeCharRef = useRef(null);
+
+  useEffect(() => {
+    if (activeCharRef.current && containerRef.current) {
+      const container = containerRef.current;
+      const activeChar = activeCharRef.current;
+
+      // Get the vertical position of the active character relative to the container
+      const offsetTop = activeChar.offsetTop;
+      const containerHeight = container.offsetHeight;
+
+      // If the active character is more than halfway down the container, scroll down
+      // debugger;
+      if (offsetTop > containerHeight / 2) {
+        container.scrollTo({
+          top: offsetTop - containerHeight / 2,
+          behavior: "smooth",
+        });
+      }
+    }
+  }, [userInput.length]);
+
+  function getColor(index, char) {
+    let color = "text-neutral-400"; // Default
+    if (index < userInput.length) {
+      color =
+        userInput[index] === char
+          ? "text-green-500"
+          : "text-red-500 underline underline-offset-8 decoration-thickness-4";
+    }
+
+    return color;
+  }
 
   if (!passage)
     return <ScaleLoader color="#ffffff" height={22} barCount={8} width={4} />;
 
   const { text } = passage;
+  const words = text.split(/(\s+)/);
   return (
     <main className="relative flex-1 pt-8 pb-8 md:pb-10 lg:pb-16">
       <div className="w-full h-full">
         <textarea
           ref={inputRef}
           value={userInput}
+          onChange={handleUserInput}
           onBlur={() => handleInputBlur(false)}
           className="fixed -top-1/4 left-1/2 opacity-0 pointer-events-none"
           autoComplete="off"
@@ -32,25 +69,43 @@ export default function TypingInterface({
           onKeyDown={handleInput}
         />
         <div
-          className="relative leading-relaxed text-2xl"
-          onClick={() => inputRef.current.focus()} // Clicking the area brings up mobile keyboard
+          className="overflow-hidden relative leading-normal transition-all max-h-107"
+          ref={containerRef}
         >
-          {text.split("").map((char, index) => {
-            let color = "text-neutral-400"; // Default
-            return (
-              <span key={index} className={`${color} relative`}>
-                {/* Render the cursor at the current index */}
-                {char}
+          <div className="flex flex-wrap whitespace-pre-wrap">
+            {words.map((word, wordIndex) => (
+              <span key={`word-${wordIndex}`} className="inline-block">
+                {word.split("").map((char, charIndex) => {
+                  const previousCharsCount = words
+                    .slice(0, wordIndex)
+                    .join("").length;
+                  const globalIndex = previousCharsCount + charIndex;
+                  const isActive = globalIndex === userInput.length;
+
+                  return (
+                    <span
+                      key={`char-${globalIndex}`}
+                      ref={isActive ? activeCharRef : null}
+                      className={`${getColor(globalIndex, char)} relative text-3xl`}
+                    >
+                      {isActive && (
+                        <span className="absolute left-0 top-0 w-full h-full bg-white opacity-20" />
+                      )}
+                      {char}
+                    </span>
+                  );
+                })}
               </span>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
-      {(currentState === STATE.LOADED || currentState === STATE.PAUSED) && (
+      {currentState === STATE.LOADED && (
         <div className="absolute inset-0 flex items-center justify-center">
           <div
             className="backdrop-blur-xs flex items-center justify-center flex-col gap-5 w-full h-full font-semibold text-neutral-0"
             onClick={() => {
+              if (currentState === STATE.ENDED) return;
               inputRef.current.focus();
               updateState(STATE.TYPING);
             }}
@@ -59,6 +114,8 @@ export default function TypingInterface({
               type="button"
               className="cursor-pointer capitalize rounded-xl bg-blue-600 hover:bg-blue-400 active:bg-blur-400 text-xl py-4 px-6"
               onClick={() => {
+                if (currentState === STATE.ENDED) return;
+
                 inputRef.current.focus();
                 updateState(STATE.TYPING);
               }}
@@ -86,4 +143,5 @@ TypingInterface.propTypes = {
   handleInput: func,
   userInput: string,
   handleInputBlur: func,
+  handleUserInput: func,
 };

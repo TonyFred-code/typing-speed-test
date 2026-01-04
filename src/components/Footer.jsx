@@ -1,7 +1,7 @@
-import { string } from "prop-types";
+import { func, string } from "prop-types";
 import { STATE } from "../constants/states.js";
 
-export default function Footer({ currentState }) {
+export default function Footer({ currentState, handleRestart }) {
   return (
     <footer className={`${currentState === STATE.LOADED ? "hidden" : ""}`}>
       <div className="hidden lg:flex justify-between items-center mb-8 md:mb-10 ">
@@ -34,6 +34,7 @@ export default function Footer({ currentState }) {
         <button
           type="button"
           className="flex rounded-xl bg-neutral-800 text-neutral-0 p-4 gap-2.5 items-center capitalize text-xl font-semibold"
+          onClick={handleRestart}
         >
           <span>restart test</span>
           <img src="/images/icon-restart.svg" className="size-5" alt="" />
@@ -45,4 +46,5 @@ export default function Footer({ currentState }) {
 
 Footer.propTypes = {
   currentState: string,
+  handleRestart: func,
 };
