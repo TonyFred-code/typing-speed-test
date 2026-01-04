@@ -1,7 +1,7 @@
-import { string } from "prop-types";
+import { number, string } from "prop-types";
 import { STATE } from "../constants/states.js";
 
-export default function Header({ currentState }) {
+export default function Header({ currentState, bestWPM }) {
   return (
     <header
       className={`flex justify-between items-center mb-8 md:mb-10 ${currentState === STATE.LOADED ? "" : "lg:hidden"}`}
@@ -22,11 +22,17 @@ export default function Header({ currentState }) {
         </div>
         <div className="flex items-center justify-center">
           <p className="text-base md:hidden text-neutral-400">
-            Best: <strong className="text-neutral-0">92 WPM</strong>
+            Best:{" "}
+            <strong className="text-neutral-0">
+              {bestWPM === null ? 0 : bestWPM} WPM
+            </strong>
           </p>
           <p className="text-neutral-400 text-lg hidden md:block">
             Personal best:
-            <strong className="text-neutral-0"> 92 WPM</strong>
+            <strong className="text-neutral-0">
+              {" "}
+              {bestWPM === null ? 0 : bestWPM} WPM
+            </strong>
           </p>
         </div>
       </div>
@@ -35,5 +41,6 @@ export default function Header({ currentState }) {
 }
 
 Header.propTypes = {
+  bestWPM: number,
   currentState: string,
 };
