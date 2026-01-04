@@ -59,7 +59,7 @@ export default function TypingInterface({
         <textarea
           ref={inputRef}
           value={userInput}
-          onChange={handleUserInput}
+          onInput={handleUserInput}
           onBlur={() => handleInputBlur(false)}
           className="fixed -top-1/4 left-1/2 opacity-0 pointer-events-none"
           autoComplete="off"
@@ -100,7 +100,7 @@ export default function TypingInterface({
           </div>
         </div>
       </div>
-      {currentState === STATE.LOADED && (
+      {(currentState === STATE.LOADED || currentState === STATE.PAUSED) && (
         <div className="absolute inset-0 flex items-center justify-center">
           <div
             className="backdrop-blur-xs flex items-center justify-center flex-col gap-5 w-full h-full font-semibold text-neutral-0"

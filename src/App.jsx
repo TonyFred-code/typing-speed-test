@@ -76,11 +76,16 @@ export default function App() {
 
   function handleUserInput(event) {
     if (state !== STATE.TYPING) setState(STATE.TYPING);
-    setPassageInput(event.target.value);
+
+    const key = event.nativeEvent.data;
+
+    if (!key) return;
+
+    setPassageInput(`${passageInput}${key}`);
   }
 
   function handleBackspace() {
-    console.log("delete a char");
+    setPassageInput(`${passageInput.slice(0, passageInput.length - 1)}`);
   }
 
   function handleEscape() {
