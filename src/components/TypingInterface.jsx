@@ -28,7 +28,7 @@ export default function TypingInterface({
       // If the active character is more than halfway down the container, scroll down
       // debugger;
       if (offsetTop > containerHeight / 2) {
-        container.scrollTo({
+        window.scrollTo({
           top: offsetTop - containerHeight / 2,
           behavior: "smooth",
         });
@@ -60,7 +60,7 @@ export default function TypingInterface({
           ref={inputRef}
           value={userInput}
           onInput={handleUserInput}
-          onBlur={() => handleInputBlur(false)}
+          onBlur={handleInputBlur}
           className="fixed -top-1/4 left-1/2 opacity-0 pointer-events-none"
           autoComplete="off"
           autoCorrect="off"
