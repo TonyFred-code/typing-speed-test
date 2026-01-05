@@ -10,6 +10,10 @@ export default function Results({
   correctCharsCount,
   incorrectCharsCount,
 }) {
+  function restart() {
+    handleRestart(currentBestWPM);
+  }
+
   return (
     <div
       className={`bg-neutral-950 text-neutral-0 min-h-screen
@@ -23,7 +27,7 @@ export default function Results({
           <BaseLine
             currentBestWPM={currentBestWPM}
             accuracy={accuracy}
-            handleRestart={handleRestart}
+            handleRestart={restart}
             incorrectCharsCount={incorrectCharsCount}
             correctCharsCount={correctCharsCount}
           />

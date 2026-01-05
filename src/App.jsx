@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Loader from "./components/Loader.jsx";
 import useFetchPassages from "./helpers/useFetchPassages.jsx";
 import Header from "./components/Header.jsx";
@@ -8,9 +8,8 @@ import TypingInterface from "./components/TypingInterface.jsx";
 import randomInteger from "./helpers/randomInteger.js";
 import { STATE } from "./constants/states.js";
 import Footer from "./components/Footer.jsx";
-import { ScaleLoader } from "react-spinners";
-import { rawWordPerMinute } from "./helpers/wpm.js";
 import Results from "./components/Results.jsx";
+import { netWordPerMinute, rawWordPerMinute } from "./helpers/wpm.js";
 
 export default function App() {
   const { loading, passages, error } = useFetchPassages();
@@ -22,19 +21,25 @@ export default function App() {
   const [passageInput, setPassageInput] = useState("");
 
   const shouldShowLoader = loading || !hideLoader;
+  const [typingTimeMs, setTypingTimeMs] = useState(0);
   const [nextPassageIndex, setNextPassageIndex] = useState(0);
   const [correctKeysCount, setCorrectKeysCount] = useState(0);
   const [incorrectKeysCount, setIncorrectKeysCount] = useState(0);
-  const [personalBestWPM, setPersonalBestWPM] = useState(null);
+  const [personalBestWPM, setPersonalBestWPM] = useState({
+    prev: null,
+    current: null,
+  });
   const [replaySeed, setReplaySeed] = useState(0);
+  const lastKeyTimeRef = useRef(null);
+  const inactivityTimeoutRef = useRef(null);
   const typingEnded = state === STATE.ENDED;
 
-  const accuracy =
-    correctKeysCount || incorrectKeysCount > 0
-      ? Math.round(
-          (correctKeysCount / (correctKeysCount + incorrectKeysCount)) * 100
-        )
-      : 100;
+  const accuracy = useMemo(() => {
+    const total = incorrectKeysCount + correctKeysCount;
+    if (!total) return 100;
+
+    return Math.round((correctKeysCount / total) * 100);
+  }, [incorrectKeysCount, correctKeysCount]);
 
   const choicePassage = useMemo(() => {
     const list = passages?.[difficulty] || [];
@@ -45,14 +50,13 @@ export default function App() {
     return list[randomInteger(0, list.length - 1)];
   }, [passages, difficulty, replaySeed]);
 
-  const wpm = useMemo(() => {
-    if (!passages) return 0;
-    const secondsPassed = mode === MODES.PASSAGE ? timer : 60 - timer;
+  function resetInactivityTimer() {
+    clearTimeout(inactivityTimeoutRef.current);
 
-    if (secondsPassed < 2) return 0; // Avoid infinity/large spikes at start
-
-    return rawWordPerMinute(passageInput.length, secondsPassed / 60);
-  }, [timer, passageInput.length, mode, passages]);
+    inactivityTimeoutRef.current = setTimeout(() => {
+      setState(STATE.PAUSED);
+    }, 30_000);
+  }
 
   useEffect(() => {
     const tick = setInterval(() => {
@@ -115,6 +119,20 @@ export default function App() {
 
     if (!key) return;
 
+    const now = performance.now();
+
+    if (lastKeyTimeRef.current !== null) {
+      const delta = now - lastKeyTimeRef.current;
+
+      // only count realistic typing gaps
+      if (delta < 2000 && state === STATE.TYPING) {
+        setTypingTimeMs((t) => t + delta);
+      }
+    }
+
+    lastKeyTimeRef.current = now;
+    resetInactivityTimer();
+
     if (choicePassage.text[nextPassageIndex] === key) {
       // handle correct input;
       setCorrectKeysCount((prev) => prev + 1);
@@ -126,12 +144,20 @@ export default function App() {
     const updatedPassageIndex = nextPassageIndex + 1;
 
     if (updatedPassageIndex === choicePassage.text.length) {
-      setPersonalBestWPM(wpm);
       setState(STATE.ENDED);
     }
     setNextPassageIndex(updatedPassageIndex);
     setPassageInput(`${passageInput}${key}`);
   }
+
+  const liveWPM = useMemo(() => {
+    if (typingTimeMs < 3000) return 0;
+
+    return rawWordPerMinute(
+      correctKeysCount + incorrectKeysCount,
+      typingTimeMs / 60000
+    );
+  }, [typingTimeMs, correctKeysCount, incorrectKeysCount]);
 
   function handleBackspace() {
     if (typingEnded) return;
@@ -177,7 +203,7 @@ export default function App() {
     setCorrectKeysCount(0);
   }
 
-  function handleReplay() {
+  function handleReplay(personalWPM) {
     setPassageInput("");
     if (mode === MODES.PASSAGE) {
       setTimer(0);
@@ -189,6 +215,7 @@ export default function App() {
     setIncorrectKeysCount(0);
     setCorrectKeysCount(0);
     setReplaySeed((prev) => (prev + 1) % 10);
+    setPersonalBestWPM({ prev: personalBestWPM.current, current: personalWPM });
   }
 
   function handleInputBlur() {
@@ -199,11 +226,17 @@ export default function App() {
 
   if (error) return <div>{error} occurred while loading page passages</div>;
 
-  if (typingEnded)
+  if (typingEnded) {
+    const finalWPM = netWordPerMinute(
+      correctKeysCount,
+      incorrectKeysCount,
+      typingTimeMs / 60000
+    );
+
     return (
       <Results
-        currentBestWPM={wpm}
-        prevBestWPM={personalBestWPM}
+        currentBestWPM={finalWPM}
+        prevBestWPM={personalBestWPM.prev}
         currentState={state}
         handleRestart={handleReplay}
         accuracy={accuracy}
@@ -211,6 +244,7 @@ export default function App() {
         correctCharsCount={correctKeysCount}
       />
     );
+  }
 
   return (
     <>
@@ -226,7 +260,7 @@ export default function App() {
       >
         <div className="max-w-7xl flex flex-col min-h-full">
           {/* HEADER */}
-          <Header currentState={state} bestWPM={personalBestWPM} />
+          <Header currentState={state} bestWPM={personalBestWPM.current} />
           {/* CONTROLS */}
           <Controls
             activeDifficulty={difficulty}
@@ -235,7 +269,7 @@ export default function App() {
             updateMode={handleModeChange}
             time={timer}
             accuracy={accuracy}
-            wpm={wpm}
+            wpm={liveWPM}
           />
           <TypingInterface
             updateState={handleStateUpdate}
@@ -247,7 +281,11 @@ export default function App() {
             handleUserInput={handleUserInput}
           />
 
-          <Footer handleRestart={handleRestart} currentState={state} />
+          <Footer
+            handleRestart={handleRestart}
+            currentState={state}
+            bestWPM={personalBestWPM.current}
+          />
         </div>
       </div>
     </>
