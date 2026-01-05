@@ -63,6 +63,15 @@
     font-size: 16px;
     @apply bg-neutral-900 font-sora;
   }
+
+  .results-content-container {
+    background-image:
+      url("/images/pattern-star-2.svg"), url("/images/pattern-star-1.svg");
+    background-position:
+      top 5% left 10px,
+      bottom 0px right 10px;
+    background-repeat: no-repeat, no-repeat;
+  }
 }
 
 @font-face {
