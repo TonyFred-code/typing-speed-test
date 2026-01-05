@@ -32,6 +32,10 @@ export default function TypingInterface({
           top: offsetTop - containerHeight / 2,
           behavior: "smooth",
         });
+        container.scrollTo({
+          top: offsetTop - containerHeight / 2,
+          behavior: "smooth",
+        });
       }
     }
   }, [userInput.length]);
