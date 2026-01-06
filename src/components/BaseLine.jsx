@@ -34,7 +34,7 @@ export default function BaseLine({
         <li>
           <span className="capitalize text-xl text-neutral-400">accuracy:</span>
           <span
-            className={`${accuracy === 100 ? "text-neutral-0" : "text-red-400"} text-2xl font-bold`}
+            className={`${accuracy === 100 ? "text-green-500" : "text-red-400"} text-2xl font-bold`}
           >
             {accuracy}%
           </span>
