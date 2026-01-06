@@ -5,14 +5,13 @@ import Header from "./components/Header.jsx";
 import Controls from "./components/Controls.jsx";
 import { DIFFICULTIES, MODES } from "./constants/controls.js";
 import TypingInterface from "./components/TypingInterface.jsx";
-import randomInteger from "./helpers/randomInteger.js";
 import { STATE } from "./constants/states.js";
 import Footer from "./components/Footer.jsx";
 import Results from "./components/Results.jsx";
 import { netWordPerMinute, rawWordPerMinute } from "./helpers/wpm.js";
 
 export default function App() {
-  const { loading, passages, error } = useFetchPassages();
+  const { loading, choicePassage, refreshPassage, error } = useFetchPassages();
   const [hideLoader, setHideLoader] = useState(false);
   const [difficulty, setDifficulty] = useState(DIFFICULTIES.EASY); // hard | medium | easy
   const [mode, setMode] = useState(MODES.TIMED); // timed | passage
@@ -29,7 +28,6 @@ export default function App() {
     prev: null,
     current: null,
   });
-  const [replaySeed, setReplaySeed] = useState(0);
   const lastKeyTimeRef = useRef(null);
   const inactivityTimeoutRef = useRef(null);
   const typingEnded = state === STATE.ENDED;
@@ -40,15 +38,6 @@ export default function App() {
 
     return Math.round((correctKeysCount / total) * 100);
   }, [incorrectKeysCount, correctKeysCount]);
-
-  const choicePassage = useMemo(() => {
-    const list = passages?.[difficulty] || [];
-    if (list.length === 0) return null;
-
-    replaySeed; // satisfy eslint unnecessary dependency;
-
-    return list[randomInteger(0, list.length - 1)];
-  }, [passages, difficulty, replaySeed]);
 
   function resetInactivityTimer() {
     if (state !== STATE.TYPING) return;
@@ -215,7 +204,7 @@ export default function App() {
 
   function handleReplay(personalWPM) {
     handleRestart();
-    setReplaySeed((prev) => (prev + 1) % 10);
+    refreshPassage(difficulty);
     setPersonalBestWPM({ prev: personalBestWPM.current, current: personalWPM });
   }
 
