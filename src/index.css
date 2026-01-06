@@ -28,6 +28,12 @@
   --shadow-check-pulse-md:
     0px 0px 0px 32px rgba(77, 214, 123, 0.1),
     0px 0px 0px 16px rgba(77, 214, 123, 0.1);
+  --shadow-button:
+    0px 0px 0px 3px var(--color-neutral-900),
+    0px 0px 0px 5px var(--color-blue-400);
+  --shadow-select-button:
+    0px 0px 0px 2px var(--color-neutral-900),
+    0px 0px 0px 4px var(--color-blue-400);
 
   /* ---- ANIMATIONS ---- */
   --animate-fade-in: fadeIn 0.5s ease-out forwards;
