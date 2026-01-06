@@ -85,6 +85,10 @@ export default function App() {
     setNextPassageIndex(0);
     setCorrectKeysCount(0);
     setIncorrectKeysCount(0);
+    refreshPassage(newDiff);
+    setTypingTimeMs(0);
+    lastKeyTimeRef.current = null;
+    inactivityTimeoutRef.current = null;
   }
 
   function handleModeChange(event) {
@@ -100,6 +104,10 @@ export default function App() {
     setNextPassageIndex(0);
     setCorrectKeysCount(0);
     setIncorrectKeysCount(0);
+    refreshPassage(difficulty);
+    setTypingTimeMs(0);
+    lastKeyTimeRef.current = null;
+    inactivityTimeoutRef.current = null;
   }
 
   function handleStateUpdate(nextState) {
