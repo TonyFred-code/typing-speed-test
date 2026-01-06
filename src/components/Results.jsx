@@ -17,11 +17,11 @@ export default function Results({
   return (
     <div
       className={`bg-neutral-950 text-neutral-0 min-h-screen
-      p-4
+      p-4 md:p-8
       transition-opacity duration-500
-      animate-fade-in`}
+      animate-fade-in flex flex-col items-center`}
     >
-      <div className="h-full space-y-8">
+      <div className="h-full space-y-8 max-w-6xl w-full mx-auto">
         <Header currentState={currentState} bestWPM={currentBestWPM} />
         {prevBestWPM === null && (
           <BaseLine

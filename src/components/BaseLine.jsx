@@ -8,23 +8,23 @@ export default function BaseLine({
   handleRestart,
 }) {
   return (
-    <div className="flex flex-col pt-4 gap-6">
+    <div className="flex flex-col pt-4 gap-6 results-content-container">
       <div className="flex items-center justify-center">
         <img
           src="/images/icon-completed.svg"
-          className="rounded-full shadow-check-pulse-sm md:shadow-check-pulse-md size-12"
+          className="rounded-full shadow-check-pulse-sm md:shadow-check-pulse-md size-12 md:size-16"
           alt=""
         />
       </div>
       <div className="pt-4 space-y-2.5 text-center">
-        <h1 className="capitalize text-neutral-0 text-2xl font-bold">
+        <h1 className="capitalize text-neutral-0 text-2xl md:text-[40px] font-bold">
           baseline established
         </h1>
-        <p className="text-neutral-400 text-base">
+        <p className="text-neutral-400 text-base md:text-xl ">
           You&apos;ve set the bar. Now the real challenge begins-time to beat it
         </p>
       </div>
-      <ul className="*:flex *:flex-col *:rounded-lg *:border *:border-neutral-700 *:gap-3 *:px-6 *:py-4 flex flex-col gap-4">
+      <ul className="*:flex *:flex-col *:rounded-lg *:border *:border-neutral-700 *:gap-3 *:px-6 *:py-4 md:*:flex-1 md:flex-row flex flex-col gap-4">
         <li className="">
           <span className="uppercase text-xl text-neutral-400">wpm:</span>
           <span className="text-2xl text-neutral-0 font-bold">
