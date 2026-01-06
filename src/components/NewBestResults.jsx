@@ -53,7 +53,7 @@ export default function PersonalBest({
       <div className="flex justify-center">
         <button
           type="button"
-          className="rounded-xl bg-neutral-0 text-neutral-900 font-semibold text-xl capitalize p-4 flex gap-2.5 items-center hover:opacity-90 focus:shadow-button"
+          className="rounded-xl bg-neutral-0 text-neutral-900 font-semibold text-xl capitalize p-4 flex gap-2.5 items-center hover:opacity-90 focus:shadow-button cursor-pointer"
           onClick={handleRestart}
         >
           <span>beat this score</span>

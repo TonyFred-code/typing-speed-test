@@ -53,7 +53,7 @@ export default function BaseLine({
       <div className="flex justify-center">
         <button
           type="button"
-          className="rounded-xl bg-neutral-0 text-neutral-900 font-semibold text-xl p-4 flex gap-2.5 items-center hover:opacity-90 focus:shadow-button"
+          className="rounded-xl bg-neutral-0 text-neutral-900 font-semibold text-xl p-4 flex gap-2.5 items-center hover:opacity-90 focus:shadow-button cursor-pointer"
           onClick={handleRestart}
         >
           <span>Beat this score</span>
