@@ -4,7 +4,7 @@ import { STATE } from "../constants/states.js";
 export default function Header({ currentState, bestWPM }) {
   return (
     <header
-      className={`flex justify-between items-center mb-8 md:mb-10 ${currentState === STATE.LOADED ? "" : "lg:hidden"}`}
+      className={`flex justify-between items-center mb-8 md:mb-10 ${currentState === STATE.LOADED || currentState === STATE.ENDED ? "" : "lg:hidden"}`}
     >
       <div>
         <picture>
