@@ -243,7 +243,7 @@ export default function App() {
     return (
       <Results
         currentBestWPM={finalWPM}
-        prevBestWPM={personalBestWPM.prev}
+        prevBestWPM={personalBestWPM.current}
         currentState={state}
         handleRestart={handleReplay}
         accuracy={accuracy}
