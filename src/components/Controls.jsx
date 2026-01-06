@@ -79,7 +79,7 @@ export default function Controls({
                 onClick={() =>
                   setShowDifficultyDropDown(!showDifficultyDropDown)
                 }
-                className="flex justify-center gap-2.5 rounded-lg border border-neutral-500 bg-transparent text-neutral-0 text-base items-center w-full py-1.5 "
+                className="flex justify-center gap-2.5 rounded-lg border border-neutral-500 bg-transparent text-neutral-0 text-base items-center w-full py-1.5 focus:outline-none"
               >
                 <span>Difficulty</span>
                 <span>
@@ -112,10 +112,10 @@ export default function Controls({
                       />
                       <label
                         htmlFor={`difficulty-radio-${diff}`}
-                        className="flex gap-2.5 items-center "
+                        className="flex gap-2.5 items-center cursor-pointer"
                       >
                         <span
-                          className={`size-4 flex border rounded-full items-center justify-center transition-colors duration-400 hover:bg-blue-400 hover:border-blue-400 ${checked ? "bg-blue-400 border-blue-400" : "bg-neutral-800 border-neutral-0"}`}
+                          className={`size-4 flex border rounded-full items-center justify-center transition-colors focus:shadow-select-button duration-400 ${checked ? "bg-blue-400 border-blue-400" : "bg-neutral-800 border-neutral-0"}`}
                         >
                           <span
                             className={`${checked ? "opacity-100" : "opacity-0"} bg-neutral-900 size-1.5 rounded-full transition-opacity duration-400`}
@@ -166,10 +166,10 @@ export default function Controls({
                       />
                       <label
                         htmlFor={`mode-radio-${current}`}
-                        className="flex gap-2.5 items-center "
+                        className="flex gap-2.5 items-center cursor-pointer"
                       >
                         <span
-                          className={`size-4 flex border rounded-full items-center justify-center transition-colors duration-400 hover:bg-blue-400 hover:border-blue-400 cursor-pointer ${checked ? "bg-blue-400 border-blue-400" : "bg-neutral-800 border-neutral-0"}`}
+                          className={`size-4 flex border rounded-full items-center justify-center transition-colors focus:shadow-select-button duration-400  ${checked ? "bg-blue-400 border-blue-400" : "bg-neutral-800 border-neutral-0"}`}
                         >
                           <span
                             className={`${checked ? "opacity-100" : "opacity-0"} bg-neutral-900 size-1.5 rounded-full transition-opacity duration-400`}
@@ -204,7 +204,7 @@ export default function Controls({
                         className="sr-only peer"
                       />
                       <label
-                        className="text-neutral-0 border border-neutral-500 hover:border-blue-400 hover:text-blue-400 rounded-lg py-1.5 px-2.5 peer-checked:border-blue-400 peer-checked:text-blue-400 cursor-pointer focus:outline-blue-400"
+                        className="text-neutral-0 border border-neutral-500 hover:border-blue-400 hover:text-blue-400 rounded-lg py-1.5 px-2.5 peer-checked:border-blue-400 peer-checked:text-blue-400 cursor-pointer focus:shadow-select-button"
                         htmlFor={`difficulty-radio-${d}`}
                       >
                         {d}
@@ -231,7 +231,7 @@ export default function Controls({
                         className="sr-only peer"
                       />
                       <label
-                        className="text-neutral-0 border border-neutral-500 rounded-lg py-1.5 px-2.5 peer-checked:border-blue-400 hover:text-blue-400 hover:border-blue-400 peer-checked:text-blue-400 cursor-pointer focus:outline-blue-400"
+                        className="text-neutral-0 border border-neutral-500 focus:shadow-select-button rounded-lg py-1.5 px-2.5 peer-checked:border-blue-400 hover:text-blue-400 hover:border-blue-400 peer-checked:text-blue-400 cursor-pointer focus:outline-blue-400"
                         htmlFor={`mode-radio-${m}`}
                       >
                         {m}

@@ -116,7 +116,7 @@ export default function TypingInterface({
           >
             <button
               type="button"
-              className="cursor-pointer capitalize rounded-xl bg-blue-600 hover:bg-blue-400 active:bg-blur-400 text-xl py-4 px-6"
+              className="cursor-pointer capitalize rounded-xl bg-blue-600 hover:bg-blue-400 active:bg-blue-400 text-xl py-4 px-6 focus:shadow-button focus:border-none outline-none"
               onClick={() => {
                 if (currentState === STATE.ENDED) return;
 
