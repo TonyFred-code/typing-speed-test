@@ -205,7 +205,16 @@ export default function App() {
   function handleReplay(personalWPM) {
     handleRestart();
     refreshPassage(difficulty);
-    setPersonalBestWPM({ prev: personalBestWPM.current, current: personalWPM });
+
+    if (
+      personalBestWPM.current === null ||
+      personalWPM > personalBestWPM.current
+    ) {
+      setPersonalBestWPM({
+        prev: personalBestWPM.current,
+        current: personalWPM,
+      });
+    }
   }
 
   function handleInputBlur() {
