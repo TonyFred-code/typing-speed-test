@@ -72,6 +72,12 @@
       bottom 0px right 10px;
     background-repeat: no-repeat, no-repeat;
   }
+
+  .personal-best-result-container {
+    background-image: url("/images/pattern-confetti.svg");
+    background-repeat: no-repeat;
+    background-position: bottom left;
+  }
 }
 
 @font-face {
