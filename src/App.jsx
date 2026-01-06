@@ -51,12 +51,19 @@ export default function App() {
   }, [passages, difficulty, replaySeed]);
 
   function resetInactivityTimer() {
+    if (state !== STATE.TYPING) return;
     clearTimeout(inactivityTimeoutRef.current);
 
     inactivityTimeoutRef.current = setTimeout(() => {
-      setState(STATE.PAUSED);
+      setState((prev) => (prev === STATE.TYPING ? STATE.PAUSED : prev));
     }, 30_000);
   }
+
+  useEffect(() => {
+    if (state === STATE.ENDED) {
+      clearTimeout(inactivityTimeoutRef.current);
+    }
+  }, [state]);
 
   useEffect(() => {
     const tick = setInterval(() => {
