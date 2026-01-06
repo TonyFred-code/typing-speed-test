@@ -208,19 +208,13 @@ export default function App() {
     setNextPassageIndex(0);
     setIncorrectKeysCount(0);
     setCorrectKeysCount(0);
+    setTypingTimeMs(0);
+    lastKeyTimeRef.current = null;
+    inactivityTimeoutRef.current = null;
   }
 
   function handleReplay(personalWPM) {
-    setPassageInput("");
-    if (mode === MODES.PASSAGE) {
-      setTimer(0);
-    } else {
-      setTimer(60);
-    }
-    setState(STATE.LOADED);
-    setNextPassageIndex(0);
-    setIncorrectKeysCount(0);
-    setCorrectKeysCount(0);
+    handleRestart();
     setReplaySeed((prev) => (prev + 1) % 10);
     setPersonalBestWPM({ prev: personalBestWPM.current, current: personalWPM });
   }
