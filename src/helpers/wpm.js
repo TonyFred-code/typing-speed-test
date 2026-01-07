@@ -7,6 +7,9 @@ export function rawWordPerMinute(totalCharacters, minutes) {
 export function netWordPerMinute(correctChars, errorsCount, minutes) {
   if (minutes <= 0) return 0;
 
-  const netWords = correctChars / 5 - errorsCount;
-  return Math.max(0, Math.round(netWords / minutes));
+  const totalCharacters = correctChars + errorsCount;
+  const rawWPM = totalCharacters / 5 / minutes;
+  const accuracy = correctChars / totalCharacters;
+
+  return Math.round(rawWPM * accuracy);
 }
