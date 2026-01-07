@@ -155,7 +155,7 @@ export default function App() {
   }
 
   const liveWPM = useMemo(() => {
-    if (typingTimeMs < 3000) return 0;
+    if (typingTimeMs < 1500) return 0;
 
     return rawWordPerMinute(
       correctKeysCount + incorrectKeysCount,
