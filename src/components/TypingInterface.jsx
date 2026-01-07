@@ -41,12 +41,12 @@ export default function TypingInterface({
   }, [userInput.length]);
 
   function getColor(index, char) {
-    let color = "text-neutral-400"; // Default
+    let color = "text-neutral-400 border-b-transparent"; // Default
     if (index < userInput.length) {
       color =
         userInput[index] === char
-          ? "text-green-500"
-          : "text-red-500 underline underline-offset-8 decoration-thickness-4";
+          ? "text-green-500 border-none"
+          : "text-red-500 border-b-red-500";
     }
 
     return color;
@@ -90,10 +90,10 @@ export default function TypingInterface({
                     <span
                       key={`char-${globalIndex}`}
                       ref={isActive ? activeCharRef : null}
-                      className={`${getColor(globalIndex, char)} relative text-3xl`}
+                      className={`${getColor(globalIndex, char)} border-b-3 relative text-3xl`}
                     >
                       {isActive && (
-                        <span className="absolute left-0 top-0 w-full h-full bg-white opacity-20" />
+                        <span className="absolute left-0 top-0 w-full h-full bg-white opacity-20 rounded-sm" />
                       )}
                       {char}
                     </span>
