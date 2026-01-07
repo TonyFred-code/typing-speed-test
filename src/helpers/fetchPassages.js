@@ -17,6 +17,6 @@ export default async function fetchPassages() {
     return data;
   } catch (error) {
     console.error("Error", error);
-    return [];
+    throw error;
   }
 }

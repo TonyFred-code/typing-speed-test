@@ -21,7 +21,8 @@ export default function BaseLine({
           baseline established
         </h1>
         <p className="text-neutral-400 text-base md:text-xl ">
-          You&apos;ve set the bar. Now the real challenge begins-time to beat it
+          You&apos;ve set the bar. Now the real challenge begins - time to beat
+          it
         </p>
       </div>
       <ul className="*:flex *:flex-col *:rounded-lg *:border *:border-neutral-700 *:gap-3 *:px-6 *:py-4 md:*:flex-1 md:flex-row flex flex-col gap-4">
@@ -56,7 +57,7 @@ export default function BaseLine({
           className="rounded-xl bg-neutral-0 text-neutral-900 font-semibold text-xl p-4 flex gap-2.5 items-center hover:opacity-90 focus:shadow-button cursor-pointer"
           onClick={handleRestart}
         >
-          <span>Beat this score</span>
+          <span className="first-letter:capitalize">beat this score</span>
           <span className="inline-block size-5">
             <svg
               width="20"

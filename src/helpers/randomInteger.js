@@ -1,4 +1,4 @@
-export default function (min, max) {
+export default function randomInteger(min, max) {
   const minCeiled = Math.ceil(min);
   const maxFloored = Math.floor(max);
 
