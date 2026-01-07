@@ -42,8 +42,7 @@ Solution Built:
 ### Links
 
 - Solution URL: [GitHub Source Code](https://github.com/TonyFred-code/typing-speed-test/)
-<!-- TODO: ADD LIVE SITE URL -->
-- Live Site URL: [Vercel Deployed Demo](https://example.com/)
+- Live Site URL: [Vercel Deployed Demo](https://typing-speed-test-bice.vercel.app/)
 
 ## Built with
 
