@@ -1,7 +1,7 @@
 import { func, shape, string } from "prop-types";
 import { ScaleLoader } from "react-spinners";
 import { STATE } from "../constants/states.js";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function TypingInterface({
   passage,
@@ -15,6 +15,12 @@ export default function TypingInterface({
   const inputRef = useRef(null);
   const containerRef = useRef(null);
   const activeCharRef = useRef(null);
+  const [textAreaPosition, setTextAreaPosition] = useState({
+    top: 0,
+    left: 0,
+    width: 0,
+    height: 0,
+  });
 
   useEffect(() => {
     if (activeCharRef.current && containerRef.current) {
@@ -24,6 +30,9 @@ export default function TypingInterface({
       // Get the vertical position of the active character relative to the container
       const offsetTop = activeChar.offsetTop;
       const containerHeight = container.offsetHeight;
+      const { width, height, left, top } = activeChar.getBoundingClientRect();
+
+      setTextAreaPosition({ width, height, left, top });
 
       // If the active character is more than halfway down the container, scroll down
       // debugger;
@@ -45,7 +54,7 @@ export default function TypingInterface({
     if (index < userInput.length) {
       color =
         userInput[index] === char
-          ? "text-green-500 border-none"
+          ? "text-green-500 border-b-transparent"
           : "text-red-500 border-b-red-500";
     }
 
@@ -65,16 +74,28 @@ export default function TypingInterface({
           value={userInput}
           onInput={handleUserInput}
           onBlur={handleInputBlur}
-          className="fixed -top-1/4 left-1/2 opacity-0 pointer-events-none"
+          className={`fixed -z-1 opacity-0 pointer-events-none`}
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="off"
           spellCheck="false"
           onKeyDown={handleInput}
+          style={{
+            top: `${textAreaPosition.top}px`,
+            left: `${textAreaPosition.left}px`,
+            height: `${textAreaPosition.height}px`,
+            width: `${textAreaPosition.width}px`,
+          }}
         />
         <div
           className="overflow-hidden relative leading-normal transition-all max-h-107"
           ref={containerRef}
+          onClick={() => {
+            if (currentState === STATE.ENDED) return;
+
+            inputRef.current.focus();
+            updateState(STATE.TYPING);
+          }}
         >
           <div className="flex flex-wrap whitespace-pre-wrap">
             {words.map((word, wordIndex) => (
