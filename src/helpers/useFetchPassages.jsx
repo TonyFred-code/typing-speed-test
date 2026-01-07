@@ -12,7 +12,6 @@ export default function useFetchPassages() {
   function refreshPassage(difficulty) {
     const picked = selectRandomPassage(passages, difficulty);
     setChoicePassage(picked);
-    return null;
   }
 
   useEffect(() => {
