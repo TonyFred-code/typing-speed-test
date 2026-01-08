@@ -2,17 +2,19 @@ import { number } from "prop-types";
 import { useState, useLayoutEffect } from "react";
 import ReactConfetti from "react-confetti";
 
+const CONFETTI_MARGIN = 35;
+
 export default function CanvasConfetti({ piecesCount }) {
   const [size, setSize] = useState({
-    width: window.innerWidth - 35,
-    height: window.innerHeight - 35,
+    width: window.innerWidth - CONFETTI_MARGIN,
+    height: window.innerHeight - CONFETTI_MARGIN,
   });
 
   useLayoutEffect(() => {
     const updateSize = () => {
       setSize({
-        width: window.innerWidth - 35,
-        height: window.innerHeight - 35,
+        width: window.innerWidth - CONFETTI_MARGIN,
+        height: window.innerHeight - CONFETTI_MARGIN,
       });
     };
     window.addEventListener("resize", updateSize);
