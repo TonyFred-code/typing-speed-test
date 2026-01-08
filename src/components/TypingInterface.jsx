@@ -34,11 +34,12 @@ export default function TypingInterface({
 
       setTextAreaPosition({ width, height, left, top });
 
-      // If the active character is more than halfway down the container, scroll down
-      // debugger;
-      if (offsetTop > 0.1 * containerHeight) {
+      // If the character is below the scroll threshold, scroll to it
+      const SCROLL_THRESHOLD = 0.1 * containerHeight;
+
+      if (offsetTop > SCROLL_THRESHOLD) {
         container.scrollTo({
-          top: offsetTop - 0.1 * containerHeight,
+          top: offsetTop - SCROLL_THRESHOLD,
           behavior: "smooth",
         });
       }
