@@ -5,6 +5,7 @@ import DefaultResults from "./DefaultResults.jsx";
 import PersonalBest from "./NewBestResults.jsx";
 import CanvasConfetti from "./CanvasConfetti.jsx";
 import { useEffect, useState } from "react";
+import randomInteger from "../helpers/randomInteger.js";
 export default function Results({
   currentState,
   handleRestart,
@@ -21,7 +22,10 @@ export default function Results({
   }
 
   useEffect(() => {
-    const timer = setTimeout(() => setShowConfetti(false), 300_000);
+    const timer = setTimeout(
+      () => setShowConfetti(false),
+      randomInteger(7_500, 10_000)
+    );
 
     return () => clearTimeout(timer);
   }, []);
