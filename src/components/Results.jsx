@@ -48,12 +48,16 @@ export default function Results({
   )
     resultType = "personal_best";
 
+  const shouldShowConfetti =
+    showConfetti &&
+    (resultType === "personal_best" || resultType === "baseline");
+
   return (
     <div
       className={`bg-neutral-950 text-neutral-0 min-h-screen
       transition-opacity duration-500 animate-fade-in flex flex-col items-center ${resultType === "personal_best" ? "personal-best-result-container p-4 md:p-8 pb-32 md:pb-36" : "p-4 md:p-8"}`}
     >
-      {showConfetti && <CanvasConfetti piecesCount={currentBestWPM} />}
+      {shouldShowConfetti && <CanvasConfetti piecesCount={currentBestWPM} />}
       <div className="h-full space-y-8 max-w-6xl w-full mx-auto">
         <Header
           currentState={currentState}
