@@ -71,7 +71,6 @@ export default function TypingInterface({
       <div className="w-full h-full">
         <textarea
           ref={inputRef}
-          value={userInput}
           onInput={handleUserInput}
           onBlur={handleInputBlur}
           className={`fixed -z-1 opacity-0 pointer-events-none`}
