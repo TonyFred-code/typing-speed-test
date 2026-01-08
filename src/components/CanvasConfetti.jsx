@@ -10,6 +10,11 @@ export default function CanvasConfetti({ piecesCount }) {
     height: window.innerHeight - CONFETTI_MARGIN,
   });
 
+  const scaledPiecesCount = Math.min(piecesCount * 1.3, 200);
+  const confettiPiecesCount = Number.isFinite(scaledPiecesCount)
+    ? scaledPiecesCount
+    : 200;
+
   useLayoutEffect(() => {
     const updateSize = () => {
       setSize({
@@ -26,7 +31,7 @@ export default function CanvasConfetti({ piecesCount }) {
     <ReactConfetti
       width={size.width}
       height={size.height}
-      numberOfPieces={piecesCount * 1.3}
+      numberOfPieces={confettiPiecesCount}
       gravity={0.15}
       style={{
         position: "fixed",
@@ -40,5 +45,5 @@ export default function CanvasConfetti({ piecesCount }) {
 }
 
 CanvasConfetti.propTypes = {
-  piecesCount: number,
+  piecesCount: number.isRequired,
 };
