@@ -138,11 +138,12 @@ export default function App() {
     lastKeyTimeRef.current = now;
     resetInactivityTimer();
 
-    if (insertedText.length > 1)
-      toast("Only on character at a time", { type: "warning" });
-    const activeChar = insertedText[0];
+    if (insertedText.length > 1) {
+      toast("One character at a time", { type: "warning" });
+      return;
+    }
 
-    if (choicePassage.text[nextPassageIndex] === activeChar) {
+    if (choicePassage.text[nextPassageIndex] === insertedText) {
       // handle correct input;
       setCorrectKeysCount((prev) => prev + 1);
     } else {
@@ -156,7 +157,7 @@ export default function App() {
       setState(STATE.ENDED);
     }
     setNextPassageIndex(updatedPassageIndex);
-    setPassageInput(`${passageInput}${activeChar}`);
+    setPassageInput(`${passageInput}${insertedText}`);
   }
 
   const liveWPM = useMemo(() => {
