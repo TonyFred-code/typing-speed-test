@@ -9,6 +9,7 @@ import { STATE } from "./constants/states.js";
 import Footer from "./components/Footer.jsx";
 import Results from "./components/Results.jsx";
 import { netWordPerMinute, rawWordPerMinute } from "./helpers/wpm.js";
+import { toast, ToastContainer } from "react-toastify";
 
 export default function App() {
   const { loading, choicePassage, refreshPassage, error } = useFetchPassages();
@@ -119,9 +120,9 @@ export default function App() {
 
     if (state !== STATE.TYPING) setState(STATE.TYPING);
 
-    const key = event.nativeEvent.data;
+    const insertedText = event.nativeEvent.data;
 
-    if (!key) return;
+    if (!insertedText) return;
 
     const now = performance.now();
 
@@ -137,7 +138,12 @@ export default function App() {
     lastKeyTimeRef.current = now;
     resetInactivityTimer();
 
-    if (choicePassage.text[nextPassageIndex] === key) {
+    if (insertedText.length > 1) {
+      toast("One character at a time", { type: "warning" });
+      return;
+    }
+
+    if (choicePassage.text[nextPassageIndex] === insertedText) {
       // handle correct input;
       setCorrectKeysCount((prev) => prev + 1);
     } else {
@@ -151,7 +157,7 @@ export default function App() {
       setState(STATE.ENDED);
     }
     setNextPassageIndex(updatedPassageIndex);
-    setPassageInput(`${passageInput}${key}`);
+    setPassageInput(`${passageInput}${insertedText}`);
   }
 
   const liveWPM = useMemo(() => {
@@ -295,6 +301,7 @@ export default function App() {
           />
         </div>
       </div>
+      <ToastContainer />
     </>
   );
 }

@@ -34,15 +34,12 @@ export default function TypingInterface({
 
       setTextAreaPosition({ width, height, left, top });
 
-      // If the active character is more than halfway down the container, scroll down
-      // debugger;
-      if (offsetTop > containerHeight / 2) {
-        window.scrollTo({
-          top: offsetTop - containerHeight / 2,
-          behavior: "smooth",
-        });
+      // If the character is below the scroll threshold, scroll to it
+      const SCROLL_THRESHOLD = 0.1 * containerHeight;
+
+      if (offsetTop > SCROLL_THRESHOLD) {
         container.scrollTo({
-          top: offsetTop - containerHeight / 2,
+          top: offsetTop - SCROLL_THRESHOLD,
           behavior: "smooth",
         });
       }
@@ -71,7 +68,6 @@ export default function TypingInterface({
       <div className="w-full h-full">
         <textarea
           ref={inputRef}
-          value={userInput}
           onInput={handleUserInput}
           onBlur={handleInputBlur}
           className={`fixed -z-1 opacity-0 pointer-events-none`}
@@ -88,7 +84,7 @@ export default function TypingInterface({
           }}
         />
         <div
-          className="overflow-hidden relative leading-normal transition-all max-h-107"
+          className="overflow-hidden relative leading-normal transition-all max-h-52 md:max-h-90 lg:max-h-100"
           ref={containerRef}
           onClick={() => {
             if (currentState === STATE.ENDED) return;
@@ -97,7 +93,7 @@ export default function TypingInterface({
             updateState(STATE.TYPING);
           }}
         >
-          <div className="flex flex-wrap whitespace-pre-wrap">
+          <div className="flex flex-wrap whitespace-pre-wrap pb-[50dvh]">
             {words.map((word, wordIndex) => (
               <span key={`word-${wordIndex}`} className="inline-block">
                 {word.split("").map((char, charIndex) => {
