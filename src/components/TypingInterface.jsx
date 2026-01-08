@@ -36,13 +36,9 @@ export default function TypingInterface({
 
       // If the active character is more than halfway down the container, scroll down
       // debugger;
-      if (offsetTop > containerHeight / 2) {
-        window.scrollTo({
-          top: offsetTop - containerHeight / 2,
-          behavior: "smooth",
-        });
+      if (offsetTop > 0.1 * containerHeight) {
         container.scrollTo({
-          top: offsetTop - containerHeight / 2,
+          top: offsetTop - 0.1 * containerHeight,
           behavior: "smooth",
         });
       }
@@ -96,7 +92,7 @@ export default function TypingInterface({
             updateState(STATE.TYPING);
           }}
         >
-          <div className="flex flex-wrap whitespace-pre-wrap">
+          <div className="flex flex-wrap whitespace-pre-wrap pb-[50dvh]">
             {words.map((word, wordIndex) => (
               <span key={`word-${wordIndex}`} className="inline-block">
                 {word.split("").map((char, charIndex) => {
