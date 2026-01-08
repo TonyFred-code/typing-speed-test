@@ -83,7 +83,7 @@ export default function TypingInterface({
           }}
         />
         <div
-          className="overflow-hidden relative leading-normal transition-all max-h-107"
+          className="overflow-hidden relative leading-normal transition-all max-h-52 md:max-h-90 lg:max-h-100"
           ref={containerRef}
           onClick={() => {
             if (currentState === STATE.ENDED) return;
