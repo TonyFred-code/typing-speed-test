@@ -1,0 +1,42 @@
+import { number } from "prop-types";
+import { useState, useLayoutEffect } from "react";
+import ReactConfetti from "react-confetti";
+
+export default function CanvasConfetti({ piecesCount }) {
+  const [size, setSize] = useState({
+    width: window.innerWidth - 35,
+    height: window.innerHeight - 35,
+  });
+
+  useLayoutEffect(() => {
+    const updateSize = () => {
+      setSize({
+        width: window.innerWidth - 35,
+        height: window.innerHeight - 35,
+      });
+    };
+    window.addEventListener("resize", updateSize);
+    updateSize();
+    return () => window.removeEventListener("resize", updateSize);
+  }, []);
+
+  return (
+    <ReactConfetti
+      width={size.width}
+      height={size.height}
+      numberOfPieces={piecesCount * 1.3}
+      gravity={0.15}
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        zIndex: 50,
+        pointerEvents: "none",
+      }}
+    />
+  );
+}
+
+CanvasConfetti.propTypes = {
+  piecesCount: number,
+};
